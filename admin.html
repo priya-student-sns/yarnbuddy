@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Yarn Buddy – Admin</title>
+<link rel="icon" href="images/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- Shown until we know whether the visitor is logged in -->
+<div id="boot" class="boot" role="status"><span class="spinner" aria-hidden="true"></span><p>Loading…</p></div>
+
+<!-- Shown if js/supabase.js still has placeholder values -->
+<main id="setup" class="login-wrap" hidden>
+  <div class="login-card">
+    <img class="logo" src="images/logo.webp" alt="">
+    <h1>Almost there</h1>
+    <p class="muted">Supabase is not connected yet. Open <b>js/supabase.js</b> and paste your Project URL and anon/publishable key, then reload this page. See README.md, step 5.</p>
+  </div>
+</main>
+
+<!-- ============ LOGIN ============ -->
+<main id="loginView" class="login-wrap" hidden>
+  <form id="loginForm" class="login-card" novalidate>
+    <img class="logo" src="images/logo.webp" alt="">
+    <h1>Yarn Buddy Admin</h1>
+    <p class="muted">Sign in to manage your products.</p>
+    <div id="loginError" class="alert alert-error" role="alert" hidden></div>
+    <label class="field"><span>Email</span>
+      <input type="email" id="loginEmail" autocomplete="username" required placeholder="you@example.com"></label>
+    <label class="field"><span>Password</span>
+      <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Your password"></label>
+    <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Log in</button>
+    <a class="back-link" href="index.html">← Back to website</a>
+  </form>
+</main>
+
+<!-- ============ DASHBOARD ============ -->
+<div id="dashView" hidden>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="admin.html"><img class="logo-sm" src="images/logo.webp" alt="">Yarn Buddy <span class="tag">Admin</span></a>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="index.html" target="_blank" rel="noopener">View website ↗</a>
+        <span class="who" id="whoEmail"></span>
+        <button class="btn btn-ghost" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap dash">
+    <div class="page-head">
+      <div>
+        <h1>Products</h1>
+        <p class="muted">Add, edit or remove products. Changes appear on your website straight away.</p>
+      </div>
+      <button class="btn btn-primary" id="addBtn" type="button">＋ Add New Product</button>
+    </div>
+
+    <section class="stats" aria-label="Overview">
+      <div class="stat"><span class="stat-n" id="statTotal">–</span><span class="stat-l">Total products</span></div>
+      <div class="stat"><span class="stat-n" id="statAvail">–</span><span class="stat-l">Available</span></div>
+      <div class="stat"><span class="stat-n" id="statMto">–</span><span class="stat-l">Made to order</span></div>
+      <div class="stat"><span class="stat-n" id="statOos">–</span><span class="stat-l">Out of stock</span></div>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search products…" aria-label="Search products">
+      <select id="catFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+    </div>
+
+    <div id="list" class="plist" aria-live="polite"></div>
+  </main>
+</div>
+
+<!-- ============ ADD / EDIT FORM ============ -->
+<dialog id="formDlg" class="dlg" aria-labelledby="formTitle">
+  <form id="productForm" novalidate>
+    <div class="dlg-head">
+      <h2 id="formTitle">Add New Product</h2>
+      <button class="x" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <div id="formError" class="alert alert-error" role="alert" hidden></div>
+
+    <label class="field"><span>Product Name <b class="req">*</b></span>
+      <input type="text" id="fName" maxlength="120" required placeholder="e.g. Daisy Tote"></label>
+
+    <div class="field">
+      <span>Product Image</span>
+      <div class="img-pick">
+        <div class="img-prev" id="imgPrev" aria-live="polite"><span>No image selected</span></div>
+        <div class="img-side">
+          <input type="file" id="fImage" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+          <button class="btn btn-ghost" type="button" id="pickImg">📷 Choose image from computer</button>
+          <small class="muted" id="imgHint">JPG, PNG or WebP. Large photos are resized automatically.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="row2">
+      <label class="field"><span>Product Category <b class="req">*</b></span>
+        <select id="fCategory" required><option value="">Select a category…</option></select></label>
+      <label class="field"><span>Product Price (₹) <b class="req">*</b></span>
+        <input type="number" id="fPrice" min="0" step="1" inputmode="decimal" required placeholder="e.g. 599"></label>
+    </div>
+
+    <label class="field"><span>Product Description</span>
+      <textarea id="fDesc" rows="4" maxlength="1000" placeholder="Describe the product: colours, size, material…"></textarea></label>
+
+    <label class="field"><span>Availability <b class="req">*</b></span>
+      <select id="fAvail" required>
+        <option value="Available">Available</option>
+        <option value="Made to Order">Made to Order</option>
+        <option value="Out of Stock">Out of Stock</option>
+      </select></label>
+
+    <div class="dlg-foot">
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="submit" id="saveBtn">Save Product</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ DELETE CONFIRMATION ============ -->
+<dialog id="delDlg" class="dlg dlg-sm" aria-labelledby="delTitle">
+  <h2 id="delTitle">Delete this product?</h2>
+  <p id="delMsg" class="muted"></p>
+  <div class="dlg-foot">
+    <button class="btn btn-ghost" type="button" data-close>No, keep it</button>
+    <button class="btn btn-danger" type="button" id="delConfirm">Yes, delete</button>
+  </div>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

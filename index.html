@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yarn Buddy – Handmade Crochet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="Yarn Buddy home"><img class="logo" src="images/logo.webp" alt="">Yarn Buddy</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="nav">
+   <a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#work">Our Work</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+   <a class="btn btn-wa" id="navWa" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>Handmade crochet, stitched with love.</h1>
+   <p>Bags, toys, bouquets and baby booties made loop by loop in small batches. Pick what you love and order in one tap on WhatsApp.</p>
+   <div class="row"><a class="btn btn-terra" href="#shop">Browse the shop</a><a class="btn btn-line" href="#categories">See categories</a></div>
+   <div class="trust"><span>100% handmade</span><span>Custom orders welcome</span><span>Order on WhatsApp</span></div>
+  </div>
+  <img class="ball" src="images/hero-yarn-ball.webp" alt="Yarn Buddy logo: a ball of yarn with a crochet hook and the words Handmade with love">
+ </div>
+</section>
+
+<section id="categories">
+ <div class="wrap">
+  <div class="head"><h2>Shop by category</h2><p>Seven families of handmade pieces. Pick one to see its products.</p></div>
+  <div class="cats" id="cats"></div>
+ </div>
+</section>
+
+<section id="shop">
+ <div class="wrap">
+  <div class="head"><h2>The shop</h2><p>Every piece is handmade. Tap “Order on WhatsApp” and we’ll confirm details and delivery with you.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter products by category"></div>
+  <div class="grid" id="grid" aria-live="polite" aria-busy="true"></div>
+ </div>
+</section>
+
+<section id="work">
+ <div class="wrap">
+  <div class="head"><h2>Our work</h2><p>Real pieces we have finished, made by hand. Tap a photo to see it larger.</p></div>
+  <div class="work" id="work-grid"></div>
+  
+  
+  
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap about">
+  <img class="stitch" style="width:100%;max-width:300px;margin:0 auto;border-radius:50%;display:block" src="images/about.webp" alt="">
+  <div>
+   <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:14px">About Yarn Buddy</h2>
+   <p>Yarn Buddy began with one hook, a basket of leftover yarn and a wish to make gifts that feel personal. Today we crochet bags, toys, flowers and baby things for people who like their things made by hand.</p>
+   <p>Each item is worked stitch by stitch with soft, skin-friendly yarn. Many pieces are made to order, so you can ask for your own colours.</p>
+   <p><b>Customisation available.</b> Send a screenshot of the design you like to our WhatsApp number and place your order.</p>
+   <div class="vals"><span>100% handmade</span><span>Soft, baby-safe yarn</span><span>Customisation available</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="contact stitch">
+   <div>
+    <h2 style="font-size:clamp(1.6rem,3.5vw,2.2rem)">Say hello</h2>
+    <p style="color:var(--muted);margin:10px 0 18px">Questions, custom colours or bulk gifting? Message us and we’ll reply soon.</p>
+    <a class="btn btn-wa" id="contactWa" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+   </div>
+   <ul>
+    <li><b>WhatsApp:</b> <span id="phoneTxt"></span></li>
+    <li><b>Hours:</b> Mon–Sat, 10 am – 7 pm IST</li>
+    <li><b>Delivery:</b> Across India, confirmed on WhatsApp</li>
+    <li><b>Orders:</b> Made-to-order pieces take 5–10 days</li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<dialog id="lb" aria-label="Photo viewer"><button class="lbx" id="lbx" aria-label="Close photo">✕</button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+<footer><div class="wrap">© 2026 Yarn Buddy. Made by hand, with love.</div></footer>
+<a class="btn btn-wa float" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 Chat</a>
+
+<!-- Supabase client library (loaded from CDN), then your project settings, then the site script -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/sample-products.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
